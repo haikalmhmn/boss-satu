@@ -1,7 +1,7 @@
 {
  "name": "Boss, Satu!",
  "short_name": "Boss, Satu!",
- "description": "Run a mamak shop at night. Pull teh tarik, flip roti, keep the regulars happy, and serve the hungry ghosts.",
+ "description": "Run a mamak shop at night and a satay stall at the beach. Pull teh tarik, flip roti, keep the regulars happy, and serve the hungry ghosts.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
