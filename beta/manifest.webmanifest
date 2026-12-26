@@ -1,6 +1,6 @@
 {
- "name": "BETA Boss, Satu!",
- "short_name": "BETA Boss, Satu!",
+ "name": "BETA Boss Order",
+ "short_name": "BETA Boss Order",
  "description": "Run a mamak shop at night and a satay stall at the beach. Pull teh tarik, flip roti, keep the regulars happy, and serve the hungry ghosts.",
  "start_url": "./",
  "scope": "./",
@@ -19,7 +19,7 @@
    "type": "image/png"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-maskable.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
