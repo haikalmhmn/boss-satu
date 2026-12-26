@@ -15,7 +15,8 @@
   var icon = navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some(function (m) { return matchMedia('(display-mode: ' + m + ')').matches; });
   if (!icon) { location.replace(link); return; }
   // Opened from a home screen icon made at the old address: leaving the address would show a browser bar, so the newest game is loaded into this page instead.
-  fetch(to, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { document.open(); document.write(t); document.close(); })
+  // <base>: files the game asks for by a relative address (versi.json) come from the new address too.
+  fetch(to, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { document.open(); document.write(t.replace('<head>', '<head><base href="' + to + '">')); document.close(); })
     .catch(function () { document.getElementById('say').textContent = 'The game did not load. Check your internet, then try again.'; go.textContent = 'Try again'; go.onclick = function () { location.reload(); return false; }; });
 })();
 </script></body></html>
