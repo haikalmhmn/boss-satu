@@ -1,22 +1,60 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Boss Order</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#1a1224">
-<link rel="canonical" href="https://haikalmhmn.github.io/boss-order/"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
-<meta property="og:type" content="website"><meta property="og:title" content="Boss Order"><meta property="og:description" content="Run a mamak shop at night and a satay stall at the beach."><meta property="og:url" content="https://haikalmhmn.github.io/boss-order/"><meta property="og:image" content="https://haikalmhmn.github.io/boss-order/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<noscript><meta http-equiv="refresh" content="0;url=https://haikalmhmn.github.io/boss-order/"></noscript>
-<style>html,body{margin:0;height:100%;background:#1a1224;color:#fff6e0;font:18px/1.4 system-ui,sans-serif}body{display:grid;place-items:center;text-align:center}a{color:#f8c83c}</style></head><body>
-<p><span id="say">Opening Boss Order…</span><br><a id="go" href="https://haikalmhmn.github.io/boss-order/">Open the game</a></p>
+<html lang="en"><head><meta charset="utf-8"><title>Boss Order has moved</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1a1224"><meta name="robots" content="noindex">
+<link rel="canonical" href="https://playbossorder.github.io/"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:title" content="Boss Order"><meta property="og:description" content="Run a mamak shop at night and a satay stall at the beach."><meta property="og:url" content="https://playbossorder.github.io/"><meta property="og:image" content="https://playbossorder.github.io/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<noscript><meta http-equiv="refresh" content="0;url=https://playbossorder.github.io/"></noscript>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#1a1224;color:#2b1a28;font:18px/1.4 system-ui,sans-serif}
+body{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+main{width:min(420px,100%);background:#fff6e0;border:4px solid #2b1a28;padding:22px 20px;display:grid;gap:14px}
+h1{margin:0;font-size:26px;line-height:1.2}p,ol{margin:0}ol{padding-left:1.3em;display:grid;gap:8px}
+a,button{font:inherit;font-weight:700;color:#2b1a28;text-align:center;display:block;width:100%;padding:14px;border:4px solid #2b1a28;background:#f8c83c;text-decoration:none;cursor:pointer}
+#here{background:#fff}input{font:inherit;font-size:16px;width:100%;padding:10px;border:3px solid #2b1a28}[hidden]{display:none}
+</style></head><body>
+<main>
+  <h1>Boss Order has moved</h1>
+  <p id="say">The game is now at a new address.</p>
+  <ol id="icon" hidden><li id="one">Tap <b>Copy my progress link</b>.</li><li>Open Safari or Chrome and paste the link in the address bar.</li><li>Add the game to your home screen again from there.</li><li>If the new icon starts from zero, open its <b>Menu</b>, tap <b>Move progress</b> and paste the same link.</li><li>When your progress is there, you can delete this old icon.</li></ol>
+  <button id="copy" hidden>Copy my progress link</button>
+  <input id="box" readonly hidden aria-label="Progress link">
+  <button id="here" hidden>Play here for now</button>
+  <a id="go" href="https://playbossorder.github.io/">Play at the new address</a>
+</main>
 <script>
-// The old address (repo boss-satu, this same file in / and in /beta/). Both addresses are on haikalmhmn.github.io, so they share the saved progress.
+// For every address the game has left; the same file for live and for beta/. `node build.mjs terus` fills in the new address.
+// Browsers keep saves per site, so the progress goes along inside the link (#pindah=...). src/simpan.js in the game reads it: a new player gets it, anybody else is asked, and the same link is not asked about twice.
 (function () {
-  var to = '/boss-order/' + (/\/beta\//.test(location.pathname) ? 'beta/' : ''), link = to + location.search + location.hash, go = document.getElementById('go');
-  go.href = link;
-  // In a browser: go to the new address, with everything that was behind the link (#pindah=...).
+  var beta = /\/beta\//.test(location.pathname), to = 'https://playbossorder.github.io/' + (beta ? 'beta/' : ''), el = function (id) { return document.getElementById(id); }, out = null, hash = location.hash;
+  try {
+    // beta: only progress made from zero, and only when beta was last played that way. The save with everything unlocked never leaves
+    if (!beta || localStorage.getItem('beta-mula') === 'kosong') (beta ? ['3'] : ['3', '2', '1']).some(function (n) {
+      var v = JSON.parse(localStorage.getItem((beta ? 'beta-' : '') + 'boss-satu-v' + n) || 'null');
+      if (!v || typeof v !== 'object') return false;
+      out = {}; out['v' + n] = v; if (beta) out.beta = 1; return true;
+    });
+  } catch (e) { out = null; }
+  // a Move link that somebody opens here goes on as it is
+  if (!/^#pindah=/.test(hash) && out) hash = '#pindah=' + btoa(JSON.stringify(out).replace(/[^\x00-\x7f]/g, '')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  var link = to + location.search + hash; el('go').href = link;
   var icon = navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some(function (m) { return matchMedia('(display-mode: ' + m + ')').matches; });
   if (!icon) { location.replace(link); return; }
-  // Opened from a home screen icon made at the old address: leaving the address would show a browser bar, so the newest game is loaded into this page instead.
-  // <base>: files the game asks for by a relative address (versi.json) come from the new address too.
-  fetch(to, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { document.open(); document.write(t.replace('<head>', '<head><base href="' + to + '">')); document.close(); })
-    .catch(function () { document.getElementById('say').textContent = 'The game did not load. Check your internet, then try again.'; go.textContent = 'Try again'; go.onclick = function () { location.reload(); return false; }; });
+  // Opened from a home screen icon made at the old address: explain how to move, or play on here. That loads the newest game into this page, with the progress of this icon.
+  el('go').hidden = true; el('icon').hidden = el('copy').hidden = el('here').hidden = false;
+  if (/pindah=/.test(hash)) el('say').textContent = 'The game is now at a new address, and your progress can come along:';
+  else { el('copy').textContent = 'Copy the new link'; el('one').textContent = 'Tap Copy the new link.'; }
+  el('copy').onclick = function () {
+    var done = function () { el('copy').textContent = 'Copied!'; };
+    var byHand = function () { el('box').hidden = false; el('box').value = link; el('box').focus(); el('box').select(); el('copy').textContent = 'Copy the link below'; };
+    try { navigator.clipboard.writeText(link).then(done, byHand); } catch (e) { byHand(); }
+  };
+  el('here').onclick = function () {
+    el('here').textContent = 'Loading…';
+    fetch(to, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+      // the game takes a #pindah= off its address with a path that <base> would send to the new site, so it must be gone before
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      document.open(); document.write(t.replace('<head>', '<head><base href="' + to + '">')); document.close();
+    }).catch(function () { el('say').textContent = 'The game did not load. Check your internet, then try again.'; el('here').textContent = 'Try again'; });
+  };
 })();
 </script></body></html>
